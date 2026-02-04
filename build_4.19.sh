@@ -7,7 +7,7 @@ git submodule init && git submodule update
 
 export KERNEL_ROOT="$(pwd)"
 export ARCH=arm64
-export KBUILD_BUILD_USER="@ravindu644"
+export KBUILD_BUILD_USER="@aaronarquette"
 
 # Function to detect OS and install dependencies
 install_dependencies() {
@@ -56,8 +56,8 @@ fi
 if [ ! -d "${HOME}/toolchains/gcc" ]; then
     echo -e "\n[INFO] Cloning ARM GNU Toolchain\n"
     mkdir -p "${HOME}/toolchains/gcc" && cd "${HOME}/toolchains/gcc"
-    curl -LO "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-linux-gnu.tar.xz"
-    tar -xf arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
+    curl -LO "https://github.com/ravindu644/Android-Kernel-Tutorials/releases/download/toolchains/aarch64-linux-android-4.9.tar.gz"
+    tar -xf aarch64-linux-android-4.9.tar.gz && rm aarch64-linux-android-4.9.tar.gz
     cd "${KERNEL_ROOT}"
 fi
 
@@ -66,7 +66,7 @@ export PATH="${HOME}/toolchains/clang-r353983c/bin:${PATH}"
 export LD_LIBRARY_PATH="${HOME}/toolchains/clang-r353983c/lib64:${LD_LIBRARY_PATH}"
 
 # Set cross-compile environment variables
-export BUILD_CROSS_COMPILE="${HOME}/toolchains/gcc/arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
+export BUILD_CROSS_COMPILE="${HOME}/toolchains/gcc/aarch64-linux-android-4.9/bin/aarch64-linux-android-"
 export BUILD_CC="${HOME}/toolchains/clang-r353983c/bin/clang"
 
 # Build options for the kernel
@@ -77,7 +77,7 @@ export BUILD_OPTIONS=(
     ARCH=arm64
     CROSS_COMPILE="${BUILD_CROSS_COMPILE}"
     CC="${BUILD_CC}"
-    CLANG_TRIPLE=aarch64-linux-gnu-
+    CLANG_TRIPLE=aarch64-linux-android-
 )
 
 build_kernel(){
