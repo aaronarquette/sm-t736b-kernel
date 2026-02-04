@@ -69,14 +69,17 @@ export LD_LIBRARY_PATH="${HOME}/toolchains/clang-r353983c/lib64:${LD_LIBRARY_PAT
 export BUILD_CROSS_COMPILE="${HOME}/toolchains/gcc/aarch64-linux-android-4.9/bin/aarch64-linux-android-"
 export BUILD_CC="${HOME}/toolchains/clang-r353983c/bin/clang"
 
+export KERNEL_MAKE_ENV="DTC_EXT=$(pwd)/tools/dtc CONFIG_BUILD_ARM64_DT_OVERLAY=y"
+
 # Build options for the kernel
 export BUILD_OPTIONS=(
     -C "${KERNEL_ROOT}"
     O="${KERNEL_ROOT}/out"
     -j"$(nproc)"
+    $KERNEL_MAKE_ENV
     ARCH=arm64
     CROSS_COMPILE="${BUILD_CROSS_COMPILE}"
-    CC="${BUILD_CC}"
+    REAL_CC="${BUILD_CC}"
     CLANG_TRIPLE=aarch64-linux-android-
 )
 
